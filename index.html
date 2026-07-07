@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Streak Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>habit streak tracker</h1>
+            <p class="sub">build consistency, one day at a time</p>
+        </header>
+
+        <!-- ADD HABIT -->
+        <div class="add-habit">
+            <input type="text" id="habitInput" placeholder="new habit..." maxlength="50">
+            <button id="addBtn">+ add</button>
+        </div>
+
+        <!-- HABITS LIST -->
+        <div class="habits" id="habitsList"></div>
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state" id="emptyState">
+            <p>no habits yet. add one above!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

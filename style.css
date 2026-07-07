@@ -1,0 +1,278 @@
+/* habit streak tracker */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f5f3ef;
+    color: #1c1a16;
+    padding: 30px 16px;
+    min-height: 100vh;
+}
+
+.app {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+header {
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.sub {
+    font-size: 0.85rem;
+    color: #8a847a;
+    margin-top: 2px;
+}
+
+/* ---- ADD HABIT ---- */
+
+.add-habit {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.add-habit input {
+    flex: 1;
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 11px 14px;
+    border: 2px solid #e3dfd7;
+    border-radius: 10px;
+    outline: none;
+    background: white;
+    transition: border-color 0.15s;
+}
+
+.add-habit input:focus {
+    border-color: #1c1a16;
+}
+
+.add-habit button {
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #1c1a16;
+    color: white;
+    cursor: pointer;
+    transition: background 0.12s;
+    white-space: nowrap;
+}
+
+.add-habit button:hover {
+    background: #3a3630;
+}
+
+/* ---- EMPTY STATE ---- */
+
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: #b8b0a4;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.empty-state.hidden {
+    display: none;
+}
+
+/* ---- HABIT CARD ---- */
+
+.habit-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    border: 2px solid #e3dfd7;
+}
+
+.habit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.habit-name {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.habit-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.streak-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #f0ede8;
+    color: #6b6560;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.streak-badge.active {
+    background: #e8f5e8;
+    color: #2e7d32;
+}
+
+.streak-badge .streak-fire {
+    font-size: 0.85rem;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #c5bfb5;
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 4px 6px;
+    border-radius: 6px;
+    transition: all 0.12s;
+}
+
+.delete-btn:hover {
+    color: #d35c4a;
+    background: rgba(211, 92, 74, 0.08);
+}
+
+/* ---- 30-DAY CALENDAR GROUPS ---- */
+
+.calendar-container {
+    display: flex;
+    gap: 24px;
+    /* Creates distinct space between June and July */
+    flex-wrap: wrap;
+    /* Allows it to stack vertically on tiny screens */
+}
+
+.month-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.month-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: #a39d93;
+    margin-bottom: 10px;
+}
+
+.calendar-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 270px;
+    /* Keeps the days wrapping cleanly like a real calendar */
+}
+
+.cal-day {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    /* Slightly squarer for a calendar feel */
+    background: #f0ede8;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: #b8b0a4;
+    font-weight: 700;
+    user-select: none;
+}
+
+.cal-day:hover {
+    transform: translateY(-2px);
+    background: #e6e2db;
+    z-index: 1;
+}
+
+.cal-day.today {
+    background: white;
+    color: #1c1a16;
+    box-shadow: 0 0 0 2px #1c1a16 inset;
+}
+
+.cal-day.done {
+    background: #1c1a16;
+    color: white;
+    box-shadow: 0 4px 10px rgba(28, 26, 22, 0.25);
+    border: none;
+}
+
+.cal-day.done:hover {
+    background: #2a2721;
+}
+
+/* ---- DAY LABELS (tooltip on hover shows date) ---- */
+
+.cal-day::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    background: #1c1a16;
+    color: white;
+    font-size: 0.65rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.cal-day:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+/* ---- RESPONSIVE ---- */
+
+@media (max-width: 500px) {
+    .calendar-grid {
+        gap: 2px;
+    }
+
+    .cal-day {
+        font-size: 0.45rem;
+    }
+
+    .cal-day::after {
+        display: none;
+    }
+
+    .habit-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
